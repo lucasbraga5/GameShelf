@@ -18,6 +18,8 @@ class CatalogoView extends StatefulWidget {
 
 class _CatalogoViewState extends State<CatalogoView> {
   static const _mint = Color(0xFF63E6C5);
+  static const _background = Color(0xFF0D0B14);
+  static const _purple = Color(0xFF9B72F2);
 
   @override
   void initState() {
@@ -44,7 +46,8 @@ class _CatalogoViewState extends State<CatalogoView> {
               ? (jogo == null
                   ? 'Jogo adicionado à sua coleção.'
                   : 'Jogo atualizado.')
-              : (widget.viewModel.errorMessage ?? 'Não foi possível salvar.'),
+              : (widget.viewModel.errorMessage ??
+                  'Não foi possível salvar.'),
         ),
       ),
     );
@@ -110,7 +113,9 @@ class _CatalogoViewState extends State<CatalogoView> {
       ),
     );
 
-    await widget.viewModel.carregar();
+    if (mounted) {
+      await widget.viewModel.carregar();
+    }
   }
 
   Future<void> _sairDaConta() async {
@@ -130,42 +135,47 @@ class _CatalogoViewState extends State<CatalogoView> {
             !vm.isSaving;
 
         return Scaffold(
-          backgroundColor: const Color(0xFF0D0B14),
-
+          backgroundColor: _background,
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
+                // Layout compacto para telas com pouca altura.
+                final compact = constraints.maxHeight < 520;
+
                 final wide = constraints.maxWidth >= 520 ||
                     constraints.maxWidth > constraints.maxHeight;
 
                 final horizontal = wide ? 30.0 : 20.0;
+                final headerIconSize = compact ? 36.0 : 42.0;
+                final titleSize = compact ? 25.0 : 29.0;
 
                 return Padding(
                   padding: EdgeInsets.fromLTRB(
                     horizontal,
-                    18,
+                    compact ? 8 : 18,
                     horizontal,
-                    12,
+                    compact ? 6 : 12,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // Cabeçalho
                       Row(
                         children: [
                           Container(
-                            width: 42,
-                            height: 42,
+                            width: headerIconSize,
+                            height: headerIconSize,
                             decoration: BoxDecoration(
-                              color: const Color(0xFF9B72F2),
+                              color: _purple,
                               borderRadius: BorderRadius.circular(13),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.sports_esports_rounded,
                               color: Colors.white,
-                              size: 23,
+                              size: compact ? 20 : 23,
                             ),
                           ),
-                          const SizedBox(width: 12),
+                          SizedBox(width: compact ? 9 : 12),
                           const Text(
                             'Lista de Jogos',
                             style: TextStyle(
@@ -177,9 +187,9 @@ class _CatalogoViewState extends State<CatalogoView> {
                           ),
                           const Spacer(),
                           Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 13,
-                              vertical: 9,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: compact ? 10 : 13,
+                              vertical: compact ? 6 : 9,
                             ),
                             decoration: BoxDecoration(
                               color: const Color(0xFF1B1726),
@@ -210,30 +220,38 @@ class _CatalogoViewState extends State<CatalogoView> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 22),
-                      const Text(
+
+                      SizedBox(height: compact ? 8 : 22),
+
+                      // Título
+                      Text(
                         'Meus Jogos.',
                         style: TextStyle(
-                          color: Color(0xFFF5F1FB),
-                          fontSize: 29,
+                          color: const Color(0xFFF5F1FB),
+                          fontSize: titleSize,
                           fontWeight: FontWeight.w900,
                           letterSpacing: -1,
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      const Text(
+
+                      const SizedBox(height: 3),
+
+                      Text(
                         'Todos os seus jogos em um só lugar.',
                         style: TextStyle(
-                          color: Color(0xFF9D96AA),
-                          fontSize: 13,
+                          color: const Color(0xFF9D96AA),
+                          fontSize: compact ? 11 : 13,
                         ),
                       ),
-                      const SizedBox(height: 20),
+
+                      SizedBox(height: compact ? 9 : 20),
+
+                      // Cartão da biblioteca
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 18,
-                          vertical: 16,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: compact ? 13 : 18,
+                          vertical: compact ? 9 : 16,
                         ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(19),
@@ -250,19 +268,19 @@ class _CatalogoViewState extends State<CatalogoView> {
                         child: Row(
                           children: [
                             Container(
-                              width: 36,
-                              height: 36,
+                              width: compact ? 30 : 36,
+                              height: compact ? 30 : 36,
                               decoration: BoxDecoration(
                                 color: const Color(0xFF251C37),
                                 borderRadius: BorderRadius.circular(10),
                               ),
-                              child: const Icon(
+                              child: Icon(
                                 Icons.grid_view_rounded,
                                 color: _mint,
-                                size: 20,
+                                size: compact ? 17 : 20,
                               ),
                             ),
-                            const SizedBox(width: 12),
+                            SizedBox(width: compact ? 9 : 12),
                             const Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -275,7 +293,7 @@ class _CatalogoViewState extends State<CatalogoView> {
                                       letterSpacing: 1.3,
                                     ),
                                   ),
-                                  SizedBox(height: 4),
+                                  SizedBox(height: 3),
                                   Text(
                                     'Sua coleção, suas regras',
                                     style: TextStyle(
@@ -289,9 +307,9 @@ class _CatalogoViewState extends State<CatalogoView> {
                             ),
                             Text(
                               '${vm.jogos.length}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 28,
+                                fontSize: compact ? 24 : 28,
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
@@ -307,7 +325,9 @@ class _CatalogoViewState extends State<CatalogoView> {
                           ],
                         ),
                       ),
-                      const SizedBox(height: 24),
+
+                      SizedBox(height: compact ? 9 : 24),
+
                       const Text(
                         'MINHA BIBLIOTECA',
                         style: TextStyle(
@@ -317,9 +337,12 @@ class _CatalogoViewState extends State<CatalogoView> {
                           letterSpacing: 1.8,
                         ),
                       ),
-                      const SizedBox(height: 14),
+
+                      SizedBox(height: compact ? 6 : 14),
+
+                      // Conteúdo ocupa o espaço restante.
                       Expanded(
-                        child: _buildConteudo(vm, wide),
+                        child: _buildConteudo(vm, wide, compact),
                       ),
                     ],
                   ),
@@ -332,21 +355,35 @@ class _CatalogoViewState extends State<CatalogoView> {
           bottomNavigationBar: SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              padding: EdgeInsets.fromLTRB(
+                16,
+                MediaQuery.sizeOf(context).height < 520 ? 3 : 8,
+                16,
+                MediaQuery.sizeOf(context).height < 520 ? 5 : 12,
+              ),
               child: Row(
                 children: [
                   OutlinedButton.icon(
                     onPressed: _sairDaConta,
-                    icon: const Icon(Icons.logout_rounded),
+                    icon: const Icon(
+                      Icons.logout_rounded,
+                      size: 18,
+                    ),
                     label: const Text('Sair da conta'),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.white,
                       side: const BorderSide(
                         color: Color(0xFF49305E),
                       ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 16,
+                      padding: EdgeInsets.symmetric(
+                        horizontal:
+                            MediaQuery.sizeOf(context).height < 520 ? 11 : 14,
+                        vertical:
+                            MediaQuery.sizeOf(context).height < 520 ? 9 : 16,
+                      ),
+                      textStyle: TextStyle(
+                        fontSize:
+                            MediaQuery.sizeOf(context).height < 520 ? 12 : 14,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -360,14 +397,23 @@ class _CatalogoViewState extends State<CatalogoView> {
                             _abrirFormulario();
                           }
                         : null,
-                    icon: const Icon(Icons.add_rounded),
+                    icon: const Icon(
+                      Icons.add_rounded,
+                      size: 18,
+                    ),
                     label: const Text('Adicionar jogo'),
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF9B72F2),
+                      backgroundColor: _purple,
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 17,
+                      padding: EdgeInsets.symmetric(
+                        horizontal:
+                            MediaQuery.sizeOf(context).height < 520 ? 12 : 16,
+                        vertical:
+                            MediaQuery.sizeOf(context).height < 520 ? 9 : 17,
+                      ),
+                      textStyle: TextStyle(
+                        fontSize:
+                            MediaQuery.sizeOf(context).height < 520 ? 12 : 14,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -383,7 +429,11 @@ class _CatalogoViewState extends State<CatalogoView> {
     );
   }
 
-  Widget _buildConteudo(CatalogoViewModel vm, bool wide) {
+  Widget _buildConteudo(
+    CatalogoViewModel vm,
+    bool wide,
+    bool compact,
+  ) {
     switch (vm.status) {
       case CatalogoStatus.initial:
       case CatalogoStatus.loading:
@@ -393,31 +443,34 @@ class _CatalogoViewState extends State<CatalogoView> {
 
       case CatalogoStatus.error:
         return Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.error_outline,
-                color: Color(0xFFE89AAB),
-                size: 42,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                vm.errorMessage ?? 'Ocorreu um erro.',
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              FilledButton.icon(
-                onPressed: vm.carregar,
-                icon: const Icon(Icons.refresh),
-                label: const Text('Tentar novamente'),
-              ),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.error_outline,
+                  color: const Color(0xFFE89AAB),
+                  size: compact ? 32 : 42,
+                ),
+                SizedBox(height: compact ? 6 : 12),
+                Text(
+                  vm.errorMessage ?? 'Ocorreu um erro.',
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(height: compact ? 6 : 12),
+                FilledButton.icon(
+                  onPressed: vm.carregar,
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('Tentar novamente'),
+                ),
+              ],
+            ),
           ),
         );
 
       case CatalogoStatus.empty:
         return _EstadoVazio(
+          compact: compact,
           onAdd: () {
             _abrirFormulario();
           },
@@ -425,12 +478,15 @@ class _CatalogoViewState extends State<CatalogoView> {
 
       case CatalogoStatus.success:
         return GridView.builder(
-          padding: const EdgeInsets.only(bottom: 12, top: 2),
+          padding: const EdgeInsets.only(
+            bottom: 12,
+            top: 2,
+          ),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: wide ? 2 : 1,
             crossAxisSpacing: 14,
             mainAxisSpacing: 12,
-            mainAxisExtent: 150,
+            mainAxisExtent: compact ? 132 : 150,
           ),
           itemCount: vm.jogos.length,
           itemBuilder: (context, index) {
@@ -448,50 +504,52 @@ class _CatalogoViewState extends State<CatalogoView> {
 }
 
 class _EstadoVazio extends StatelessWidget {
-  const _EstadoVazio({required this.onAdd});
+  const _EstadoVazio({
+    required this.onAdd,
+    required this.compact,
+  });
 
   final VoidCallback onAdd;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: ListView(
-        shrinkWrap: true,
-        primary: false,
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        children: [
-          const Icon(
-            Icons.videogame_asset_outlined,
-            size: 48,
-            color: Color(0xFF9B72F2),
-          ),
-          const SizedBox(height: 8),
-          const Text(
-            'Seu catálogo está vazio',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-              color: Color(0xFFF5F1FB),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.videogame_asset_outlined,
+              size: compact ? 36 : 48,
+              color: const Color(0xFF9B72F2),
             ),
-          ),
-          const SizedBox(height: 4),
-          const Text(
-            'Adicione seu primeiro jogo para começar a organizar sua coleção.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Color(0xFFAAA3B7),
+            SizedBox(height: compact ? 5 : 8),
+            Text(
+              'Seu catálogo está vazio',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: compact ? 17 : 20,
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFFF5F1FB),
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Center(
-            child: FilledButton.icon(
+            const SizedBox(height: 4),
+            const Text(
+              'Adicione seu primeiro jogo para começar a organizar sua coleção.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Color(0xFFAAA3B7),
+              ),
+            ),
+            SizedBox(height: compact ? 5 : 8),
+            FilledButton.icon(
               onPressed: onAdd,
               icon: const Icon(Icons.add),
               label: const Text('Adicionar primeiro jogo'),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
