@@ -1,0 +1,31 @@
+
+name: catalogo_pessoal_jogos_mobile2
+description: GameShelf - catalogo de jogos com MVVM, Firebase Authentication e Firestore por usuario.
+publish_to: "none"
+version: 2.3.0+4
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase
+  firebase_core: ^5.2.0
+  firebase_auth: ^7.1.0
+  cloud_firestore: ^7.2.0
+
+  # Armazenamento local
+  shared_preferences: ^2.5.6
+  image_picker: ^1.2.4
+  http: ^1.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

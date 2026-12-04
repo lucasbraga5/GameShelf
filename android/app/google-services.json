@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "564672066478",
+    "project_id": "mobile-6890c",
+    "storage_bucket": "mobile-6890c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:564672066478:android:7b9ffdc2fe9521b83c8e3f",
+        "android_client_info": {
+          "package_name": "com.example.catalogo_pessoal_jogos_mobile2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAClF6GtxELMpPAX0WI4W6C6Hivz3-zWWw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
